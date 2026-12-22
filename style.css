@@ -1,0 +1,113 @@
+/* ===== Tipografía: Poppins incluida en la carpeta (no depende de internet externo) ===== */
+@font-face { font-family: "Poppins"; font-weight: 300; font-style: normal; font-display: swap; src: url("fonts/Poppins-Light.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/Poppins-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/Poppins-Medium.woff2") format("woff2"); }
+
+/* ===== Colores y medidas (se cambian acá) ===== */
+:root {
+  --fondo: #f6f3ee;        /* papel cálido */
+  --tinta: #1f1e1f;        /* negro de la marca */
+  --suave: #6b6760;        /* texto secundario */
+  --linea: #d9d4cb;        /* separadores */
+  --ancho: 34rem;          /* ancho máximo de lectura */
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* Todo el contenido en una columna centrada */
+.cabecera, main, .pie {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* ===== Cabecera con la marca ===== */
+.cabecera { text-align: center; padding-top: 3rem; padding-bottom: 2rem; }
+.logo { width: min(15rem, 70%); height: auto; display: inline-block; }
+.lema {
+  margin: 1.2rem 0 0;
+  font-size: .8rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+
+/* ===== Bienvenida ===== */
+.bienvenida { padding: 1.5rem 0 2rem; border-top: 1px solid var(--linea); }
+h1 { font-size: 1.5rem; font-weight: 400; line-height: 1.3; margin: 0 0 1rem; }
+.bienvenida p { margin: 0 0 1rem; }
+.firma { color: var(--suave); font-style: italic; }
+
+/* ===== Datos rápidos ===== */
+.datos { padding: 1.5rem 0; border-top: 1px solid var(--linea); }
+.datos dl { margin: 0; }
+.datos div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+.datos dt { color: var(--suave); font-size: .85rem; }
+.datos dd { margin: 0; font-weight: 400; text-align: right; }
+.datos .destacado { border-bottom: 0; padding-top: 1rem; }
+.datos .destacado dt, .datos .destacado dd { font-size: 1.05rem; color: var(--tinta); }
+.datos .destacado dd { font-weight: 500; }
+
+/* ===== Instrucciones ===== */
+.instrucciones { padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--linea); }
+h2 { font-size: 1.25rem; font-weight: 400; margin: 0 0 1.5rem; }
+h3 {
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin: 0 0 .6rem;
+}
+article { margin-bottom: 2rem; }
+ul { margin: 0; padding: 0; list-style: none; }
+li {
+  position: relative;
+  padding: 0 0 .75rem 1.25rem;
+}
+/* viñeta: un punto, como en el isologo */
+li::before {
+  content: "";
+  position: absolute;
+  left: .1rem;
+  top: .8em;
+  width: .3rem;
+  height: .3rem;
+  border-radius: 50%;
+  background: var(--tinta);
+}
+
+/* ===== Pie ===== */
+.pie { text-align: center; padding-top: 1.5rem; padding-bottom: 3rem; border-top: 1px solid var(--linea); }
+.isologo { width: 2rem; height: 2rem; border-radius: .5rem; }
+.pie p { margin: .6rem 0 0; font-size: .8rem; letter-spacing: .1em; color: var(--suave); }
+
+/* ===== Pantallas más grandes ===== */
+@media (min-width: 40rem) {
+  body { font-size: 1.05rem; }
+  .cabecera { padding-top: 4.5rem; }
+  h1 { font-size: 1.75rem; }
+}
+
+/* ===== Si la imprimen ===== */
+@media print {
+  body { background: #fff; }
+  .pie { display: none; }
+}
